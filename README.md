@@ -155,26 +155,3 @@ This deliverable ships without a pre-written test suite; the structure is set up
 
 ---
 
-## 8. Deployment
-
-### Frontend on Vercel
-1. Push this repo to GitHub.
-2. In Vercel, "Add New Project" → select the repo → set **Root Directory** to `frontend`.
-3. Framework preset: Vite. Build command `npm run build`, output directory `dist` (auto-detected).
-4. Add environment variable `VITE_API_URL` = your deployed backend URL + `/api`.
-5. Deploy.
-
-### Backend on Render
-1. In Render, "New +" → "Web Service" → connect the repo → set **Root Directory** to `backend`.
-2. Build command: `npm install`. Start command: `npm start`.
-3. Add all variables from `backend/.env.example` under the service's Environment tab, using your production Mongo Atlas URI, Cloudinary keys, and SMTP credentials. Set `CLIENT_URL` to your Vercel domain and `NODE_ENV=production`.
-4. Deploy, then confirm `GET https://<your-render-app>.onrender.com/api/health` returns `{ success: true }`.
-
-### MongoDB Atlas
-Already covered in §5 — just make sure Render's outbound traffic is allowed in Atlas's Network Access list (or use `0.0.0.0/0` and rely on the database user's password + TLS for protection).
-
----
-
-## 9. Security notes
-
-Helmet, CORS restricted to `CLIENT_URL`, `express-mongo-sanitize`, a lightweight custom input sanitizer, per-route rate limiting (stricter on `/auth/*`), `express-validator` on all mutating routes, bcrypt password hashing, httpOnly JWT cookies with a rotating refresh token, and soft-deletes throughout so moderation actions are reversible and auditable via `AuditLog`.
